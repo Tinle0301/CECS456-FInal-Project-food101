@@ -1,0 +1,59 @@
+{
+ "loss": 0.38983583450317383,
+ "accuracy": 0.8762,
+ "precision": 0.8783222283657468,
+ "recall": 0.8762000000000001,
+ "f1": 0.8768120929802075,
+ "top_confused": [
+  [
+   "filet_mignon",
+   "steak",
+   63
+  ],
+  [
+   "steak",
+   "filet_mignon",
+   50
+  ],
+  [
+   "chocolate_cake",
+   "chocolate_mousse",
+   41
+  ],
+  [
+   "chocolate_mousse",
+   "chocolate_cake",
+   40
+  ],
+  [
+   "prime_rib",
+   "steak",
+   27
+  ],
+  [
+   "ice_cream",
+   "chocolate_mousse",
+   17
+  ],
+  [
+   "steak",
+   "prime_rib",
+   17
+  ],
+  [
+   "filet_mignon",
+   "prime_rib",
+   14
+  ],
+  [
+   "spaghetti_carbonara",
+   "spaghetti_bolognese",
+   14
+  ],
+  [
+   "apple_pie",
+   "pancakes",
+   11
+  ]
+ ]
+}
