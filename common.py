@@ -103,9 +103,10 @@ class FoodDataset(Dataset):
         return self.transform(Image.open(self.base_dir / path).convert("RGB")), label
 
 
-def get_loaders(img_size, batch_size, num_workers=2, limit=0):
+def get_loaders(img_size, batch_size, num_workers=2, limit=0, augment=True):
     """Train loader uses augmentation; val/test use a fixed resize + center crop.
-    `limit` > 0 keeps only that many train/val images (for a quick test run)."""
+    `limit` > 0 keeps only that many train/val images (for a quick test run).
+    `augment=False` trains on the same fixed transform as val/test (for experiments)."""
     if not SPLIT_FILE.exists():
         prepare_split()
     split = json.loads(SPLIT_FILE.read_text())
@@ -122,7 +123,7 @@ def get_loaders(img_size, batch_size, num_workers=2, limit=0):
         rng = random.Random(SEED)
         items["train"] = rng.sample(items["train"], min(limit, len(items["train"])))
         items["val"] = rng.sample(items["val"], min(limit, len(items["val"])))
-    ds = {"train": FoodDataset(items["train"], split["base_dir"], train_tf),
+    ds = {"train": FoodDataset(items["train"], split["base_dir"], train_tf if augment else eval_tf),
           "val": FoodDataset(items["val"], split["base_dir"], eval_tf),
           "test": FoodDataset(items["test"], split["base_dir"], eval_tf)}
     return {k: DataLoader(v, batch_size=batch_size, shuffle=(k == "train"), num_workers=num_workers,
