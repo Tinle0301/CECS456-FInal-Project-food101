@@ -50,6 +50,8 @@ from Kaggle, put the folder containing `images/` and `meta/` under `data/`.
 4. `3_compare_results.ipynb`: Table 1, validation curves and most-confused pairs for `scratch_e50` vs `transfer`
 
 Set `QUICK_TEST = True` in a notebook to check that everything runs on a small subset first.
+A quick test writes to the same `results/` folders, so run `git checkout results/` afterwards to restore the
+saved results before running `3_compare_results.ipynb`.
 Each run saves `history.json` (per-epoch loss, accuracy, macro-F1) and `test_metrics.json`; the best
 weights (`best.pt`) are chosen by validation macro-F1 and are not committed. The saved results are already in
 `results/`, so `3_compare_results.ipynb` can be run without retraining.
